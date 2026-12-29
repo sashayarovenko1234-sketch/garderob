@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Гардероб</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Фото Arc'teryx logo, Olgierd, CC BY 2.0
+       https://commons.wikimedia.org/wiki/File:Arc%27teryx_logo_(51888828933).jpg
+       https://creativecommons.org/licenses/by/2.0/ • CSS: обесцвечивание, размытие, кадрирование -->
+</head>
+<body>
+  <main id="home">
+    <nav id="menu" aria-label="Категории одежды"></nav>
+  </main>
+  <section id="closet" hidden aria-label="Гардероб">
+    <button id="back">←　Меню</button>
+    <h1 id="title"></h1>
+    <div id="rail"></div>
+    <div id="rack"></div>
+    <div id="empty">
+      <svg viewBox="0 0 300 140" aria-hidden="true">
+        <defs>
+          <linearGradient id="steel" x2="0.2" y2="1">
+            <stop stop-color="#444"/><stop offset=".35" stop-color="#aaa"/>
+            <stop offset=".7" stop-color="#555"/><stop offset="1" stop-color="#989893"/>
+          </linearGradient>
+        </defs>
+        <path d="M135 19a15 15 0 1 1 24 12q-9 5-9 13v8M150 52Q142 52 132 57L13 113Q-1 124 17 128H283Q301 124 287 113L168 57Q158 52 150 52Z" fill="none" stroke="url(#steel)" stroke-width="3.3" stroke-linecap="round"/>
+      </svg>
+      Здесь пока нет вещей
+    </div>
+    <button class="prev" aria-label="Предыдущая категория">‹</button>
+    <button class="next" aria-label="Следующая категория">›</button>
+    <nav id="tabs" aria-label="Другие категории"></nav>
+  </section>
+  <dialog id="detail" aria-labelledby="name">
+    <button id="close" aria-label="Закрыть">×</button>
+    <button class="prev" aria-label="Предыдущая вещь">‹</button>
+    <button class="next" aria-label="Следующая вещь">›</button>
+    <div id="photo" role="img"></div>
+    <h2 id="name"></h2>
+    <div id="tools">
+      <button id="flip">Перевернуть</button>
+      <button id="zoom">Увеличить</button>
+    </div>
+  </dialog>
+  <script src="wardrobe.js"></script>
+</body>
+</html>
