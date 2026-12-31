@@ -16,12 +16,12 @@ section, #menu button { animation: appear .45s backwards }
   background: radial-gradient(ellipse at 50% 30%, transparent, #03030688), linear-gradient(transparent, #11121744);
 }
 #menu {
-  position: absolute; z-index: 1; left: 50%; top: 56%; transform: translate(-50%,-50%);
-  display: grid; grid-template-columns: repeat(2, 1fr);
-  width: min(68vw, 110vh, 1050px); gap: clamp(20px, 3.8vh, 44px) clamp(28px, 4vw, 74px);
+  position: absolute; z-index: 1; left: 50%; top: 51%; transform: translate(-50%,-50%);
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(68vw, 106vh, 1050px); gap: clamp(20px, 3.8vh, 44px) clamp(28px, 4vw, 74px);
 }
 #menu button {
-  aspect-ratio: 2.15; border-radius: clamp(20px, 2vw, 36px);
+  min-width: 0; width: 100%; aspect-ratio: 2.22; border-radius: clamp(20px, 2vw, 36px);
   border: 1px solid #ffffff50; background: linear-gradient(135deg,#ffffff26,#ffffff0c);
   backdrop-filter: blur(23px); box-shadow: inset 0 1px 0 #ffffff24, 0 12px 36px #0002;
   text-transform: uppercase; font: 500 clamp(18px, 1.65vw, 32px) "Segoe UI", sans-serif;
@@ -30,6 +30,9 @@ section, #menu button { animation: appear .45s backwards }
 #menu button:is(:hover,:focus-visible) { transform: scale(1.035); background-color: #ffffff19; border-color: #ffffffa6 }
 #menu button:active { transform: scale(.99) }
 #closet {
+  --height: min(54vh, 75vw, 76vw / (var(--slots) * var(--spacing) + .15));
+  --step: calc(var(--height) * var(--spacing));
+  --rack-top: calc(50% - var(--height) * .504);
   background:
     radial-gradient(ellipse at 32% 18%, #fffef9aa, transparent 62%),
     linear-gradient(116deg, #e6e3dc, #f8f7f3 44%, #dfdcd5);
@@ -39,7 +42,7 @@ h1, h2 { font-size: 19px; font-weight: 500; letter-spacing: .12em; text-transfor
 h1 { margin: calc(4vh + 10px) 0 }
 #rail {
   position: absolute;
-  top: 24%;
+  top: calc(var(--rack-top) + var(--height) * .022);
   left: 11%;
   width: 78%;
   height: clamp(6px, .95vh, 12px);
@@ -72,7 +75,7 @@ section button:hover, dialog button:hover { background-color: #0001 }
 #tabs [aria-current] { background: #232322; color: white }
 #rack {
   position: absolute;
-  top: 22.8%;
+  top: var(--rack-top);
   left: 12%;
   width: 76%;
   display: flex;
@@ -81,9 +84,9 @@ section button:hover, dialog button:hover { background-color: #0001 }
 #rack button {
   position: relative;
   background: transparent;
-  width: 14vh;
+  width: var(--step);
   min-width: 0;
-  height: 54vh;
+  height: var(--height);
   padding: 0;
   animation: appear .5s both;
   transition: none;
@@ -92,7 +95,7 @@ section button:hover, dialog button:hover { background-color: #0001 }
 #rack button.selected::before {
   content: "";
   position: absolute;
-  inset: 0 -14vh;
+  inset: 0 calc(-1 * var(--step));
 }
 /* Contact shadow where the hook wraps over the metal. */
 #rack button::after {
@@ -100,8 +103,8 @@ section button:hover, dialog button:hover { background-color: #0001 }
   position: absolute;
   top: 2.2%;
   left: 50%;
-  width: 2.7vh;
-  height: 1vh;
+  width: 20%;
+  height: 2%;
   translate: -50% 0;
   background: radial-gradient(ellipse, #221d1644, transparent 72%);
   pointer-events: none;
@@ -122,11 +125,67 @@ section button:hover, dialog button:hover { background-color: #0001 }
 }
 dialog { width: 100vw; height: 100vh; max-width: none; max-height: none; background: transparent; padding: 0; border: 0; color: inherit; overflow: hidden }
 dialog::backdrop { backdrop-filter: blur(16px); background: #f7f6f1c9 }
-#close { left: auto; right: 3vw; font-size: 26px }
-#photo { position: relative; width: 52.3vh; touch-action: none; display: block; margin: 6vh auto 0; height: 69vh; max-width: 72vw; cursor: grab; transition: transform .3s }
+
+.prev, .next, #close {
+  z-index: 4;
+  background: #faf9f5ed;
+  box-shadow: 0 2px 8px #0001;
+}
+:is(section,dialog) :is(.prev,.next,#close):hover { background: white }
+#close { left: auto; right: 3vw; font-size: 26px; padding: 0; width: 44px; height: 44px }
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: min(2vh,16px);
+  padding: 2vh 0;
+}
+#photo { position: relative; width: min(65vh, 94vw); touch-action: none; display: block; height: min(69vh, 106vw); min-height: 0; cursor: grab; transition: transform .3s }
 #photo .garment { transform-origin: 50% 2% }
 #photo:active { cursor: grabbing }
 #photo.large { transform: scale(1.9); cursor: zoom-out }
-#tools, h2 { position: relative; width: fit-content; margin: 2vh auto }
+#tools, h2 { position: relative; width: fit-content; margin: 0; flex: none }
 #tools button { border: 1px solid #0003; background: #f8f8f6 }
+h2 { max-width: 94vw; font-size: clamp(14px, 4vw, 19px); line-height: 1.3 }
+h2 { padding: 4px 10px; border-radius: 12px }
+#photo.large ~ h2 { background: #f8f7f3f5 }
+@media (max-width: 580px), (max-height: 430px) {
+  #menu { width: min(90vw, 104vh); gap: min(4vw, 4vh) }
+  #menu button { font-size: clamp(12px, 3.8vw, 17px); letter-spacing: .1em; padding: 8px 2px }
+  #tabs { gap: 0; bottom: 4vh; padding: 0 2vw }
+  #tabs button { font-size: clamp(12px, 3.6vw, 16px); padding: 12px 2.3vw }
+  #back { padding-inline: 8px; font-size: 14px }
+  h1 { font-size: clamp(14px, 4vw, 19px) }
+  #tools button { padding: 10px 14px; font-size: 14px }
+  .prev, .next { width: 42px; height: 42px; line-height: 36px }
+  .prev { left: 2vw }
+  .next { right: 2vw }
+  #close { top: 2vh; right: 2vw }
+}
+@media (max-aspect-ratio: 1/1) {
+  #closet .prev, #closet .next { top: 82% }
+  dialog .prev, dialog .next { top: max(110px, 24vh) }
+  #closet { --rack-top: calc(46% - var(--height) * .504) }
+}
+@media (max-height: 500px) {
+  #tabs { bottom: 1vh }
+  #closet .prev, #closet .next { top: 50% }
+  #tabs button { padding-block: 8px }
+  #back { padding-block: 6px }
+  h1 { margin-top: calc(4vh + 4px) }
+  h2 { font-size: 14px }
+}
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important } }
+#menu button:last-child:nth-child(odd) { grid-column: 1 / -1; width: calc((100% - clamp(28px, 4vw, 74px)) / 2); justify-self: center }
+@media (max-width: 680px) {
+  #tabs { gap: 2px; padding: 0 1vw; bottom: 4vh }
+  #tabs button { font-size: clamp(11px, 3.2vw, 15px); padding: 12px 1.25vw }
+  #back { font-size: 0; padding: 8px; top: calc(4vh - 3px) }
+  #back::after { content: '←'; font-size: 22px }
+  #menu button:last-child:nth-child(odd) { width: calc(50% - min(2vw, 2vh)) }
+}
+@media (max-height: 430px) {
+  #tabs { bottom: 0 }
+  #tabs button { padding: 7px 10px }
+}
